@@ -1,0 +1,24 @@
+﻿using MediatR;
+using Stara.InsightsPlatform.Application.Interfaces;
+using Stara.InsightsPlatform.Application.Models.Result;
+
+namespace Stara.InsightsPlatform.Application.Commands.Insights
+{
+    public class GetInsightsByStationCommadHandler : IRequestHandler<GetInsightsByStationCommand, ResultViewModel>
+    {
+
+        private readonly IInsightsCuttingService _insightsCuttingService;
+        public GetInsightsByStationCommadHandler(IInsightsCuttingService insightsCuttingService)
+        {
+            _insightsCuttingService = insightsCuttingService;
+        }
+
+        public async Task<ResultViewModel> Handle(GetInsightsByStationCommand request, CancellationToken cancellationToken)
+        {
+            // montar um serviço que consome a api do insights e traz os dados
+            await _insightsCuttingService.BuildPromptInsightService(request.Station, DateTime.Now.AddDays(-7), DateTime.Now);
+            
+            return ResultViewModel<string>.Sucess(null);
+        }
+    }
+}
