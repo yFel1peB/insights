@@ -1,4 +1,8 @@
 ﻿using Stara.InsightsPlatform.API.Extensions.CustomExtensions;
+using Stara.InsightsPlatform.Application.Interfaces;
+using Stara.InsightsPlatform.Application.Services;
+using Stara.InsightsPlatform.Infrastructure.Cache.Interfaces;
+using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient;
 
 namespace Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions
 {
@@ -15,10 +19,20 @@ namespace Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions
                     .AddMediator()
                     //.AddPipelineBehavior()
                     // .AddRedis(configuration) // Cache Redis Descomentar quando for usar Cache
-                    // .AddIntegrationGeminiClient(configuration) // Cliente Gemini AI Descomentar quando for usar Gemini AI
+                    .AddIntegrationGeminiClient(configuration) // Cliente Gemini AI Descomentar quando for usar Gemini AI
                     .AddControllers();
+
+            services.AddScoped<IInsightsCuttingService, InsightsCuttingService>();
+            services.AddScoped<IIntegrationAIService, IntegrationAIService>();
+            services.AddScoped<IInsightsCacheRedis>(provider =>
+                new MockCache());
 
             return services;
         }
+    }
+    public class MockCache : IInsightsCacheRedis
+    {
+        public Task<Dictionary<string, int>?> GetCachedInsightAsync(string station) 
+            => Task.FromResult<Dictionary<string, int>?>(null);
     }
 }

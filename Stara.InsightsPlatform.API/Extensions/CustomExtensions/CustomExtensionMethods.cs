@@ -18,7 +18,7 @@ namespace Stara.InsightsPlatform.API.Extensions.CustomExtensions
     {
         public static IConfiguration ReplaceConnectionStringVariable(this IConfiguration configuration)
         {
-            configuration.ReplaceConnectionStringSqlVariable("ConnectionStrings:InsightsPlatformDbContext");
+            // configuration.ReplaceConnectionStringSqlVariable("ConnectionStrings:InsightsPlatformDbContext");
 
             return configuration;
         }
@@ -189,7 +189,8 @@ namespace Stara.InsightsPlatform.API.Extensions.CustomExtensions
         {
             services.AddHttpClient<GeminiAIClient>(client =>
             {
-                client.BaseAddress = new Uri($"https://{configuration["Host"]}:{configuration["Port"]}"); // Exemplo de URL base da API GEMINI
+                client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/"); 
+                client.Timeout = TimeSpan.FromMinutes(5);
             })
             .ConfigurePrimaryHttpMessageHandler(() =>
             {

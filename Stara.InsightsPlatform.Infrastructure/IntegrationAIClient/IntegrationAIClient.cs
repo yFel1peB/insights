@@ -21,7 +21,7 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
         /// <summary>
         /// Envia um prompt de texto para o modelo Gemini e retorna a resposta.
         /// </summary>
-        public async Task<string> GenerateContentAsync(string prompt, string model = "gemini-1.5-flash")
+        public async Task<string> GenerateContentAsync(string prompt, string model = "gemini-2.0-flash")
         {
             var requestBody = new
             {
@@ -39,7 +39,7 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
 
             using var request = new HttpRequestMessage(
                 HttpMethod.Post,
-                $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={_apiKey}"
+                $"v1beta/models/{model}:generateContent?key={_apiKey}"
             )
             {
                 Content = new StringContent(JsonSerializer.Serialize(requestBody), Encoding.UTF8, "application/json")

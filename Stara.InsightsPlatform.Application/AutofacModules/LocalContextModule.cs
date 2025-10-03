@@ -30,9 +30,9 @@ namespace Stara.InsightsPlatform.Application.AutofacModules
                     .AsClosedTypesOf(typeof(IConsumer<>));
 
 
-            builder.RegisterType<InsightsCacheRedis>()
-                .As<IInsightsCacheRedis>()
-                .InstancePerLifetimeScope();
+            // builder.RegisterType<InsightsCacheRedis>()
+                // .As<IInsightsCacheRedis>()
+                // .InstancePerLifetimeScope();
 
             //builder.RegisterType<Repository>()
             //    .As<IRepository>()

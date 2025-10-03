@@ -32,7 +32,7 @@ namespace Stara.InsightsPlatform.Application.Services
             var request = new GeminiPromptRequest
             {
                 Prompt = prompt,
-                Model = "gemini-1.5-flash",
+                Model = "gemini-2.0-flash",
                 Context = null
             }
             ;
