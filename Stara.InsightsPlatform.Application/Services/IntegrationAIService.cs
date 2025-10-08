@@ -27,9 +27,10 @@ namespace Stara.InsightsPlatform.Application.Services
             {
                 _logger.LogInformation("Enviando prompt para Gemini. Modelo: {Model}", request.Model);
 
-                await Task.Delay(10000); //adicionado um timer para gerar a resposta
-
+                
                 var response = await _aiClient.GenerateContentAsync(request.Prompt, request.Model);
+
+                // await Task.Delay(TimeSpan.FromMinutes(5)); // Simula um processamento demorado (5 minutos)
 
                 _logger.LogInformation("Resposta recebida do Gemini com sucesso.");
                 

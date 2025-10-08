@@ -9,5 +9,12 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
         [Required]
         public string Station { get; set; }
 
+        [Required]
+        public DateTime StartDate { get; set; }
+
+        [Required]
+        public DateTime EndDate { get; set; }
+
+    
     }
 }

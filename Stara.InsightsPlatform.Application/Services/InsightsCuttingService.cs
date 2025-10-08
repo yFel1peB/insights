@@ -27,7 +27,7 @@ namespace Stara.InsightsPlatform.Application.Services
             }
 
             // Lógica para construir o prompt
-            string prompt = @"responda de forma direta, sem usar listas, quebras de linha, blocos de código ou formatação especial. não inclua exemplos de código nem mencione linguagens de programação. mantenha um tom natural, assertivo e completo. não faça perguntas ao final e não exiba o \n ";
+            string prompt = $"responda de forma direta, sem usar listas, quebras de linha, blocos de código ou formatação especial. não inclua exemplos de código nem mencione linguagens de programação. mantenha um tom natural, assertivo e completo. não faça perguntas ao final.gere insights sobre a estação {station} considerando o período de {startDate:yyyy-MM-dd} a {endDate:yyyy-MM-dd}";
 
            
 

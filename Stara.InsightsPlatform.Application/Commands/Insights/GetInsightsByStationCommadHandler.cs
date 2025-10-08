@@ -16,7 +16,7 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
         public async Task<ResultViewModel> Handle(GetInsightsByStationCommand request, CancellationToken cancellationToken)
         {
             // montar um serviço que consome a api do insights e traz os dados
-            var aiResult = await _insightsCuttingService.BuildPromptInsightService(request.Station, DateTime.Now.AddDays(-7), DateTime.Now);
+            var aiResult = await _insightsCuttingService.BuildPromptInsightService(request.Station, request.StartDate, request.EndDate);
             
             return ResultViewModel<string>.Sucess(aiResult.Data, "Insights gerados com sucesso pela IA");
         }
