@@ -42,30 +42,45 @@ namespace Stara.InsightsPlatform.Application.Services
 
             // Enviar o prompt para o serviço de IA
             var resultAI = await _integrationAIService.SendPromptAsync(request);
+            
+            
 
             if (resultAI != null)
             {
-
+                long idPrompt = DateTime.Now.Ticks;
+                long idResponse = DateTime.Now.Ticks;
+                
                 string filePath = @"C:\\temp\\log_responseAI2.txt";
+
+            
 
                 if (!File.Exists(filePath)) // se o arquivo NÃO existe cria
                 {
+
                     using (StreamWriter responseLog = File.CreateText(filePath))
                     {
-                        responseLog.WriteLine($"Prompt enviado: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{prompt}");
+
+                        responseLog.WriteLine($"ID Prompt: #{idPrompt} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
+                        responseLog.WriteLine(prompt);
                         responseLog.WriteLine();
-                        responseLog.WriteLine($"Resposta IA: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{resultAI}");
+                        responseLog.WriteLine($"ID Response: #{idResponse} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
+                        responseLog.WriteLine(resultAI);
                     }
                     Console.WriteLine($"Arquivo {filePath} criado com sucesso");
                 }
                 else // se já existe apenas adiciona
                 {
+
                     using (StreamWriter responseLog = File.AppendText(filePath))
                     {
-                        responseLog.WriteLine($"Prompt enviado: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{prompt}");
+                        responseLog.WriteLine($"ID Prompt: #{idPrompt} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
+                        responseLog.WriteLine(prompt);
                         responseLog.WriteLine();
-                        responseLog.WriteLine($"Resposta IA: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{resultAI}");
+                        responseLog.WriteLine($"ID Response: #{idResponse} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
+                        responseLog.WriteLine(resultAI);
                     }
+
+
                     Console.WriteLine($"Arquivo {filePath} atualizado com sucesso");
                 }
 

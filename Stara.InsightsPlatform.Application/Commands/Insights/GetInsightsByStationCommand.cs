@@ -7,7 +7,7 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
     public class GetInsightsByStationCommand : IRequest<ResultViewModel>
     {
         [Required]
-        public string Station { get; set; }
+        public required string Station { get; set; }
 
         [Required]
         public DateTime StartDate { get; set; }

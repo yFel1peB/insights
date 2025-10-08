@@ -18,7 +18,7 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
             // montar um serviço que consome a api do insights e traz os dados
             var aiResult = await _insightsCuttingService.BuildPromptInsightService(request.Station, request.StartDate, request.EndDate);
             
-            return ResultViewModel<string>.Sucess(aiResult.Data, "Insights gerados com sucesso pela IA");
+            return ResultViewModel<string>.Sucess(aiResult.Data ?? string.Empty, "Insights gerados com sucesso pela IA");
         }
     }
 }
