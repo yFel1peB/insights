@@ -34,7 +34,7 @@ app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "InsightsPlatform API v1");
-    c.RoutePrefix = "swagger"; // acessível via /swagger/
+    c.RoutePrefix = "swagger"; // acessï¿½vel via /swagger/
     c.ConfigObject = new Swashbuckle.AspNetCore.SwaggerUI.ConfigObject
     {
         DeepLinking = true,

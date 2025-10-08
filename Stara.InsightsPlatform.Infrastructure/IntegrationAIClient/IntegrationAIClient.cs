@@ -62,6 +62,8 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
                 .GetProperty("text")
                 .GetString();
 
+
+
             return text ?? string.Empty;
         }
     }

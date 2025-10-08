@@ -27,7 +27,9 @@ namespace Stara.InsightsPlatform.Application.Services
             }
 
             // Lógica para construir o prompt
-            string prompt = $"Gere um relatório detalhado sobre a eficiência operacional da estação {station} entre {startDate:yyyy-MM-dd} e {endDate:yyyy-MM-dd}. Inclua métricas de desempenho, tempos de inatividade e sugestões de melhoria.";
+            string prompt = @"responda de forma direta, sem usar listas, quebras de linha, blocos de código ou formatação especial. não inclua exemplos de código nem mencione linguagens de programação. mantenha um tom natural, assertivo e completo. não faça perguntas ao final e não exiba o \n ";
+
+           
 
             var request = new GeminiPromptRequest
             {
@@ -39,16 +41,45 @@ namespace Stara.InsightsPlatform.Application.Services
 
 
             // Enviar o prompt para o serviço de IA
-            var resultAI = await _integrationAIService.SendPromptAsync(request);  
+            var resultAI = await _integrationAIService.SendPromptAsync(request);
 
             if (resultAI != null)
             {
+
+                string filePath = @"C:\\temp\\log_responseAI2.txt";
+
+                if (!File.Exists(filePath)) // se o arquivo NÃO existe cria
+                {
+                    using (StreamWriter responseLog = File.CreateText(filePath))
+                    {
+                        responseLog.WriteLine($"Prompt enviado: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{prompt}");
+                        responseLog.WriteLine();
+                        responseLog.WriteLine($"Resposta IA: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{resultAI}");
+                    }
+                    Console.WriteLine($"Arquivo {filePath} criado com sucesso");
+                }
+                else // se já existe apenas adiciona
+                {
+                    using (StreamWriter responseLog = File.AppendText(filePath))
+                    {
+                        responseLog.WriteLine($"Prompt enviado: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{prompt}");
+                        responseLog.WriteLine();
+                        responseLog.WriteLine($"Resposta IA: [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{resultAI}");
+                    }
+                    Console.WriteLine($"Arquivo {filePath} atualizado com sucesso");
+                }
+
                 return ResultViewModel<string>.Sucess(resultAI, "Dados obtidos da API externa");
+
+
             }
             else
             {
                 return ResultViewModel<string>.Error("Erro ao obter resposta do serviço de IA", 500);
             }
+            
+
+            
         }
     }
 }

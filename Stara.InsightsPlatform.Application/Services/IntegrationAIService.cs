@@ -2,6 +2,7 @@
 using Stara.InsightsPlatform.Application.Interfaces;
 using Stara.InsightsPlatform.Infrastructure.GeminiAIClient;
 using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
+using System.IO;
 
 namespace Stara.InsightsPlatform.Application.Services
 {
@@ -26,9 +27,12 @@ namespace Stara.InsightsPlatform.Application.Services
             {
                 _logger.LogInformation("Enviando prompt para Gemini. Modelo: {Model}", request.Model);
 
+                await Task.Delay(10000); //adicionado um timer para gerar a resposta
+
                 var response = await _aiClient.GenerateContentAsync(request.Prompt, request.Model);
 
                 _logger.LogInformation("Resposta recebida do Gemini com sucesso.");
+                
 
                 return response;
             }
