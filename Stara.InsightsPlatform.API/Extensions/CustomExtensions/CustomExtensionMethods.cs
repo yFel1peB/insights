@@ -190,7 +190,7 @@ namespace Stara.InsightsPlatform.API.Extensions.CustomExtensions
             services.AddHttpClient<GeminiAIClient>(client =>
             {
                 client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/"); 
-                client.Timeout = TimeSpan.FromMinutes(5);
+                // client.Timeout = TimeSpan.FromMinutes(5);
             })
             .ConfigurePrimaryHttpMessageHandler(() =>
             {

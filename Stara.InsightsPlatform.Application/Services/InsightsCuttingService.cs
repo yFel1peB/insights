@@ -47,9 +47,11 @@ namespace Stara.InsightsPlatform.Application.Services
 
             if (resultAI != null)
             {
+
                 long idPrompt = DateTime.Now.Ticks;
                 long idResponse = DateTime.Now.Ticks;
-                
+                long idRequest = DateTime.Now.Ticks;
+
                 string filePath = @"C:\\temp\\log_responseAI2.txt";
 
             
@@ -59,12 +61,15 @@ namespace Stara.InsightsPlatform.Application.Services
 
                     using (StreamWriter responseLog = File.CreateText(filePath))
                     {
-
-                        responseLog.WriteLine($"ID Prompt: #{idPrompt} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
+                        responseLog.WriteLine("--------------------------------------------------");
+                        responseLog.WriteLine($"Id #{idRequest}");
+                        responseLog.WriteLine();
+                        responseLog.WriteLine($"Id Prompt: #{idPrompt} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
                         responseLog.WriteLine(prompt);
                         responseLog.WriteLine();
-                        responseLog.WriteLine($"ID Response: #{idResponse} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
+                        responseLog.WriteLine($"Id Response: #{idResponse} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
                         responseLog.WriteLine(resultAI);
+                        responseLog.WriteLine("--------------------------------------------------");
                     }
                     Console.WriteLine($"Arquivo {filePath} criado com sucesso");
                 }
@@ -73,11 +78,15 @@ namespace Stara.InsightsPlatform.Application.Services
 
                     using (StreamWriter responseLog = File.AppendText(filePath))
                     {
+                        responseLog.WriteLine("--------------------------------------------------");
+                        responseLog.WriteLine($" Id #{idRequest}");
+                        responseLog.WriteLine();
                         responseLog.WriteLine($"ID Prompt: #{idPrompt} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
                         responseLog.WriteLine(prompt);
                         responseLog.WriteLine();
                         responseLog.WriteLine($"ID Response: #{idResponse} - [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
                         responseLog.WriteLine(resultAI);
+                        responseLog.WriteLine("--------------------------------------------------");                        
                     }
 
 

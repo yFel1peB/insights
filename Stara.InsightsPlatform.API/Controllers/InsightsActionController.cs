@@ -23,7 +23,7 @@ namespace Stara.InsightsPlatform.Controllers
         /// <returns>Retorna os insights encontrados ou mensagem de erro</returns>
         [HttpGet("[action]")]
         [SwaggerOperation(
-        Summary = "Busca insights por estação",
+        Summary = "Busca insights por estação ",
         Description = "Retorna os insights disponíveis para uma estação específica informada no parâmetro."
     )]
         [ProducesResponseType(typeof(ResultViewModel), StatusCodes.Status200OK)]
