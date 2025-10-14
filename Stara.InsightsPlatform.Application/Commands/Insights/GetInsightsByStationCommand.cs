@@ -8,10 +8,10 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
     {
         [Required]
         public required string Station { get; set; }
-
+        [Required]
+        public required string Question { get; set; }
         [Required]
         public DateTime StartDate { get; set; }
-
         [Required]
         public DateTime EndDate { get; set; }
 

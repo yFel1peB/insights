@@ -16,7 +16,7 @@ namespace Stara.InsightsPlatform.Application.Services
             _integrationAIService = integrationAIService;
         }
 
-        public async Task<ResultViewModel<string>> BuildPromptInsightService(string station, DateTime startDate, DateTime endDate)
+        public async Task<ResultViewModel<string>> BuildPromptInsightService(string station, DateTime startDate, DateTime endDate, string question)
         {
             // Verificar se há dados em cache
             var cachedData = await _insightsCacheRedis.GetCachedInsightAsync(station);
@@ -108,7 +108,7 @@ namespace Stara.InsightsPlatform.Application.Services
 
             
             
-            .gere insights sobre a estação {station} considerando o período de {startDate:yyyy-MM-dd} a {endDate:yyyy-MM-dd} 
+            .gere insights sobre a {question} sobre a estação(maquina) {station} considerando o período de {startDate:yyyy-MM-dd} a {endDate:yyyy-MM-dd} 
             
             Formato obrigatório:
             - Use o mesmo padrão de espaçamento e emojis do exemplo.
@@ -151,7 +151,7 @@ namespace Stara.InsightsPlatform.Application.Services
                         responseLog.WriteLine($" #{idRequest} [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
                         responseLog.WriteLine();
                         responseLog.WriteLine($"Prompt:");
-                        responseLog.WriteLine(prompt);
+                        responseLog.WriteLine(question);
                         responseLog.WriteLine();
                         responseLog.WriteLine($"Response:");
                         responseLog.WriteLine(resultAI);
@@ -168,7 +168,7 @@ namespace Stara.InsightsPlatform.Application.Services
                         responseLog.WriteLine($" #{idRequest} [{DateTime.Now:yyyy-MM-dd HH:mm:ss}]");
                         responseLog.WriteLine();
                         responseLog.WriteLine($"Prompt:");
-                        responseLog.WriteLine(prompt);
+                        responseLog.WriteLine(question);
                         responseLog.WriteLine();
                         responseLog.WriteLine($"Response:");
                         responseLog.WriteLine(resultAI);
