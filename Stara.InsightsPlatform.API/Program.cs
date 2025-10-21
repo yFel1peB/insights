@@ -3,6 +3,7 @@ using Autofac.Extensions.DependencyInjection;
 using Serilog;
 using Stara.InsightsPlatform.API.Extensions.CustomExtensions;
 using Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions;
+using Stara.InsightsPlatform.Application.Models;
 using Stara.InsightsPlatform.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,7 @@ builder.Configuration
 
 builder.Services
     .AddApplicationServices(builder.Configuration);
+    builder.Services.Configure<LLMOptions>(builder.Configuration.GetSection("LLM"));
 
 builder.Host.ConfigureContainer<ContainerBuilder>(container =>
 {
@@ -27,6 +29,8 @@ Log.Logger = new LoggerConfiguration()
 
 var app = builder.Build();
 app.UseRouting();
+
+
 app.UseCors("CorsPolicy");
 app.UseAuthorization();
 
@@ -46,3 +50,4 @@ app.UseSwaggerUI(c =>
 
 app.MapControllers();
 app.Run();
+

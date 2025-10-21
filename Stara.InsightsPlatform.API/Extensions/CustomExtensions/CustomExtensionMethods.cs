@@ -37,7 +37,7 @@ namespace Stara.InsightsPlatform.API.Extensions.CustomExtensions
             configuration["EventBusConnection"] = configuration["EventBusConnection"].Replace("__EVENTBUS_CONNECTION__", Environment.GetEnvironmentVariable("EVENTBUS_CONNECTION"));
             configuration["EventBusUserName"] = configuration["EventBusUserName"].Replace("__EVENTBUS_USER__", Environment.GetEnvironmentVariable("EVENTBUS_USER"));
             configuration["EventBusPassword"] = configuration["EventBusPassword"].Replace("__EVENTBUS_PWD__", Environment.GetEnvironmentVariable("EVENTBUS_PWD"));
-
+            
             return configuration;
         }
 
