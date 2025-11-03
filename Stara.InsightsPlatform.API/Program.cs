@@ -3,8 +3,10 @@ using Autofac.Extensions.DependencyInjection;
 using Serilog;
 using Stara.InsightsPlatform.API.Extensions.CustomExtensions;
 using Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions;
+using Stara.InsightsPlatform.Application.Interfaces;
 using Stara.InsightsPlatform.Application.Models;
 using Stara.InsightsPlatform.Controllers;
+using Stara.InsightsPlatform.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +26,7 @@ builder.Configuration
 builder.Services
     .AddApplicationServices(builder.Configuration);
 builder.Services.Configure<LLMOptions>(builder.Configuration.GetSection("LLM"));
-
+builder.Services.AddHttpClient<IPromptGeneration, PromptGenerationService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -36,10 +38,9 @@ builder.Services.AddCors(options =>
     options.AddPolicy(CorsPolicy, policy =>
     {
         policy
-            // .WithOrigins("http://192.168.41.47")
+            .WithOrigins("http://192.168.41.47")
             .AllowAnyHeader()
-            .AllowAnyMethod()
-            .AllowAnyOrigin();
+            .AllowAnyMethod();
             // .AllowCredentials(); // enviar cookies/autorização do front
     });
 });
