@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Stara.InsightsPlatform.Application.Interfaces;
+using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
 
 
 
@@ -21,7 +22,7 @@ namespace Stara.InsightsPlatform.Infrastructure.Services
 
         public async Task<(bool Success, string? Data)> BuildPromptGeneration(string pergunta, string maquina, int top_k)
         {
-            var url = "https://felipe-generation-app-eecsbgayc3esdhcp.brazilsouth-01.azurewebsites.net/generate_answer";
+            var url = _configuration["Python_Service:Host"];
 
             var payload = new
             {

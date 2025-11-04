@@ -6,6 +6,7 @@ using Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions;
 using Stara.InsightsPlatform.Application.Interfaces;
 using Stara.InsightsPlatform.Application.Models;
 using Stara.InsightsPlatform.Controllers;
+using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
 using Stara.InsightsPlatform.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,7 @@ builder.Configuration
 builder.Services
     .AddApplicationServices(builder.Configuration);
 builder.Services.Configure<LLMOptions>(builder.Configuration.GetSection("LLM"));
+builder.Services.Configure<PythonService>(builder.Configuration.GetSection("Python_Service"));
 builder.Services.AddHttpClient<IPromptGeneration, PromptGenerationService>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
