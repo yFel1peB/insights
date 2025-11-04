@@ -7,7 +7,8 @@ using Stara.InsightsPlatform.Application.Interfaces;
 using Stara.InsightsPlatform.Application.Models;
 using Stara.InsightsPlatform.Controllers;
 using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
-using Stara.InsightsPlatform.Infrastructure.Services;
+using Stara.InsightsPlatform.Infrastructure;
+using Stara.InsightsPlatform.Infrastructure.GeminiAIClient;
 
 var builder = WebApplication.CreateBuilder(args);
 

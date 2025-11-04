@@ -29,11 +29,6 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
                     Variables = request.Variables
                 };
 
-
-
-
-
-
                 var json = JsonSerializer.Serialize(logEntry, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping});
                 
                 // arquivo existente
