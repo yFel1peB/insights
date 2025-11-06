@@ -14,7 +14,7 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
         public string Maquina { get; set; } = String.Empty;
 
         [JsonPropertyName("top_k")]
-        public int Top_K { get; set; }
+        public int Top_K { get; set; } = 5;
 
         
 

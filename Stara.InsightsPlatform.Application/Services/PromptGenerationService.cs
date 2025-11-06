@@ -7,11 +7,7 @@ using Stara.InsightsPlatform.Infrastructure.GeminiAIClient.Models;
 using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
 using Stara.InsightsPlatform.Application.Commands.Insights;
 using Stara.InsightsPlatform.Application.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Diagnostics;
-using Microsoft.IdentityModel.Tokens;
+
 
 namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
 {
@@ -20,6 +16,7 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
         private readonly string _retrievalApiUrl;
         private readonly HttpClient _httpClient;
         private readonly string _apiKey;
+        private readonly string _prompt;
 
         public PromptGenerationService(HttpClient httpClient, IConfiguration configuration)
         {
@@ -27,15 +24,15 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
 
             // Não lançar na construção — registra vazio e deixe os métodos lidarem com configuração ausente
             _apiKey = configuration["Gemini:ApiKey"] ?? string.Empty;
+            _retrievalApiUrl = configuration["Python_Service:Host"] ?? string.Empty;
+            _prompt = configuration["LLM:Prompt"] ?? string.Empty;
 
-            // aceitar ambas formas caso haja variação no appsettings
-            _retrievalApiUrl = @"https://felipe-rag-retrieval-api-e4gpg9a5fnfdagcm.brazilsouth-01.azurewebsites.net/retrieve_context";
+            Console.WriteLine(configuration["LLM:Prompt"]);
 
-                    
-
-            Console.WriteLine("A chave esta errada da URL");
         }
 
+            
+        
         // { changed code } - wrapper esperado pela interface (ajuste a assinatura se IPromptGeneration for diferente)
         public async Task<(bool Success, string? Data)> BuildPromptGeneration(string pergunta, string maquina, int top_k = 5)
         {
@@ -56,30 +53,28 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
         }
 
         public async Task<(string respostaFinal, List<RetrievalContextItem> contextoUsado)>
+        
             GenerateAnswerFromRagAsync(string pergunta, string maquina, int topK = 5)
         {
+
+            
             var contextoRecuperado = await CallRetrieverApiAsync(pergunta, maquina, topK);
+        
 
-
+            
 
             if (contextoRecuperado == null || !contextoRecuperado.Any())
                 return ("Não foi possível encontrar informações relevantes nos manuais", new List<RetrievalContextItem>());
 
             var contextoStr = string.Join("\n\n", contextoRecuperado.Select(item => item.Conteudo));
 
-            var promptFinal = $"""
-            Você é um assistente técnico especializado...
-            [Voce é um assistente tecnico]
-            
-            Baseando-se EXCLUSIVAMENTE no contexto abaixo, responda a pergunta. Resposta sempre em Português-BR
-           
+            var template = _prompt
+            .Replace("{pergunta}", pergunta)
+            .Replace("{maquina}", maquina)
+            .Replace("{contextoStr}", contextoStr)
+            ;
 
-            Contexto:
-            ---
-            {contextoStr}
-            ---
-            Pergunta: {pergunta}
-            """;
+            var promptFinal = template ;
 
             var respostaGemini = await GenerateContentAsync(promptFinal);
             return (respostaGemini, contextoRecuperado);
