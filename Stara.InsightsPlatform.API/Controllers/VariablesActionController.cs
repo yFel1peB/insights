@@ -35,14 +35,13 @@ namespace Stara.InsightsPlatform.API.Controllers
             if (dados == null || dados.Count == 0)
             return ResultViewModel.Error("JSON vazio ou inválido.", 400);
 
-          
-            
 
-            
             var command = new GetVariablesCommand
             {
-                Variables = dados // opcional, se quiser guardar tudo
+                Errors = dados
             };
+ 
+
 
             var result = await _mediator.Send(command);
 

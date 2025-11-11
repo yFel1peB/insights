@@ -16,7 +16,7 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
         public async Task<ResultViewModel> Handle(PromptGenerationCommand request, CancellationToken cancellationToken)
         {
             var aiResult = await _promptGeneration.BuildPromptGeneration(
-                 request.Pergunta, request.Maquina, request.Top_K);
+                 request.Pergunta, request.Maquina, request.Logs, request.Top_K);
 
             if (!aiResult.Success)
                 return ResultViewModel.Error(aiResult.Data ?? "Erro ao gerar insights", 500);

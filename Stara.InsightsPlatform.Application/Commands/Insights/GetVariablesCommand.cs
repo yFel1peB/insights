@@ -10,7 +10,14 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
     public class GetVariablesCommand : IRequest<ResultViewModel>
     {
 
-         public Dictionary<string, object>? Variables { get; set; }
+        public Dictionary<string, object>? Errors { get; set; }
+        
+
+        [JsonPropertyName("maquina")]
+         public string Maquina { get; set; }
+
+        [JsonPropertyName("pergunta")]
+        public string Pergunta { get; set; } 
     
     }
 }

@@ -1,10 +1,6 @@
 using MediatR;
-using System.Text.Unicode;
-using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using Microsoft.Extensions.Logging;
-using Microsoft.AspNetCore.Mvc;
 using Stara.InsightsPlatform.Application.Interfaces;
 using Stara.InsightsPlatform.Application.Models.Result;
 
@@ -12,39 +8,41 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
 {
     public class GetVariablesCommandHandler : IRequestHandler<GetVariablesCommand, ResultViewModel>
     {
-
-
-     public async Task<ResultViewModel> Handle(GetVariablesCommand request, CancellationToken cancellationToken)
+        public async Task<ResultViewModel> Handle(GetVariablesCommand request, CancellationToken cancellationToken)
         {
+            // Caminho do arquivo de logs
+            var filePath = @"C:\temp\log_variables.json";
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
 
-            try
+            // Objeto que será serializado em JSON
+            var logEntry = new
             {
-                var filePath = @"C:\temp\log_variables.json";
-                Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
+                Timestamp = DateTime.UtcNow,
+                Errors = request.Errors,
+                Maquina = request.Maquina,
+                Pergunta = request.Pergunta
+            };
 
-
-                var logEntry = new
+            // Serialização formatada (bonitinha, com acentuação preservada)
+            var json = JsonSerializer.Serialize(
+                logEntry,
+                new JsonSerializerOptions
                 {
-                    Timestamp = DateTime.UtcNow,
-                    Variables = request.Variables
-                };
+                    WriteIndented = true, // deixa com quebras e indentação
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping // evita \u00XX em caracteres acentuados
+                }
+            );
 
-                var json = JsonSerializer.Serialize(logEntry, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping});
-                
-                // arquivo existente
-                await File.AppendAllTextAsync(filePath, json + Environment.NewLine + "---" + Environment.NewLine, cancellationToken);
+            // Adiciona separador visual entre logs (igual formato Python)
+            var linha = $"---{Environment.NewLine}{json}{Environment.NewLine}";
 
-                Console.WriteLine($"Variáveis salvas em {filePath}");
+            // Escreve de forma assíncrona com suporte a cancelamento
+            await File.AppendAllTextAsync(filePath, linha, cancellationToken);
 
-                return ResultViewModel<string>.Sucess($"Variáveis salvas em {filePath}");
-            }
-            catch (Exception ex)
-            {
-                return ResultViewModel.Error($"Erro ao salvar variáveis: {ex.Message}", 500);
-            }
-         
+            Console.WriteLine($"[GetVariablesCommandHandler] Log salvo em: {filePath}");
+
+            // Retorna o resultado da operação
+            return ResultViewModel<string>.Sucess($"Variáveis salvas em {filePath}");
         }
- 
-        
     }
 }

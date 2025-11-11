@@ -2,11 +2,15 @@ using Microsoft.Extensions.Configuration;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Encodings.Web;
+using System.Text.Json.Nodes;
 using System.Net.Http.Json;
 using Stara.InsightsPlatform.Infrastructure.GeminiAIClient.Models;
 using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
 using Stara.InsightsPlatform.Application.Commands.Insights;
 using Stara.InsightsPlatform.Application.Interfaces;
+using Microsoft.Extensions.ObjectPool;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 
 namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
@@ -18,6 +22,7 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
         private readonly string _apiKey;
         private readonly string _prompt;
 
+
         public PromptGenerationService(HttpClient httpClient, IConfiguration configuration)
         {
             _httpClient = httpClient;
@@ -25,23 +30,19 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
             // Não lançar na construção — registra vazio e deixe os métodos lidarem com configuração ausente
             _apiKey = configuration["Gemini:ApiKey"] ?? string.Empty;
             _retrievalApiUrl = configuration["Python_Service:Host"] ?? string.Empty;
-            _prompt = configuration["LLM:Prompt"] ?? string.Empty;
-
-            Console.WriteLine(configuration["LLM:Prompt"]);
+            _prompt = configuration["LLM:Prompt"] ?? string.Empty;          
 
         }
 
-            
-        
         // { changed code } - wrapper esperado pela interface (ajuste a assinatura se IPromptGeneration for diferente)
-        public async Task<(bool Success, string? Data)> BuildPromptGeneration(string pergunta, string maquina, int top_k = 5)
+        public async Task<(bool Success, string? Data)> BuildPromptGeneration(string pergunta, string maquina, string logs, int top_k = 5)
         {
             if (string.IsNullOrWhiteSpace(_retrievalApiUrl))
                 return (false, "URL da API de Recuperação (Python_Service:Host) não configurada.");
 
             try
             {
-                var (respostaFinal, contexto) = await GenerateAnswerFromRagAsync(pergunta, maquina, top_k);
+                var (respostaFinal, contexto) = await GenerateAnswerFromRagAsync(pergunta, maquina, logs, top_k);
                 return (true, respostaFinal);
             }
             catch (Exception ex)
@@ -52,16 +53,18 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
             }
         }
 
+
         public async Task<(string respostaFinal, List<RetrievalContextItem> contextoUsado)>
-        
-            GenerateAnswerFromRagAsync(string pergunta, string maquina, int topK = 5)
+         GenerateAnswerFromRagAsync(string pergunta, string maquina, string logs, int top_k = 5 )
         {
 
-            
-            var contextoRecuperado = await CallRetrieverApiAsync(pergunta, maquina, topK);
-        
+            var logPath = @"C:\temp\log_variables.json";
 
+            logs = File.Exists(logPath) 
+            ? File.ReadAllText(logPath) 
+            : "Arquivo de log não encontrado.";
             
+            var contextoRecuperado = await CallRetrieverApiAsync(pergunta, maquina, top_k, logs);
 
             if (contextoRecuperado == null || !contextoRecuperado.Any())
                 return ("Não foi possível encontrar informações relevantes nos manuais", new List<RetrievalContextItem>());
@@ -74,40 +77,29 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
             .Replace("{contextoStr}", contextoStr)
             ;
 
-            var promptFinal = template ;
+            var promptFinal = template;
 
             var respostaGemini = await GenerateContentAsync(promptFinal);
             return (respostaGemini, contextoRecuperado);
         }
 
-        private async Task<List<RetrievalContextItem>> CallRetrieverApiAsync(string pergunta, string maquina, int top_k)
+        private async Task<List<RetrievalContextItem>> CallRetrieverApiAsync(string pergunta, string maquina, int top_k, string logs)
         {
             var requestPayload = new PromptGenerationCommand
             {
                 Pergunta = pergunta,
                 Maquina = maquina,
-                Top_K = top_k
+                Top_K = top_k,
+                Logs = logs
             };
+         
+            using var response = await _httpClient.PostAsJsonAsync(_retrievalApiUrl, requestPayload);
+            response.EnsureSuccessStatusCode();
 
-            try
-            {
-                using var response = await _httpClient.PostAsJsonAsync(_retrievalApiUrl, requestPayload);
-                response.EnsureSuccessStatusCode();
+            var responseData = await response.Content.ReadFromJsonAsync<RetrievalResponse>();
 
-                var responseData = await response.Content.ReadFromJsonAsync<RetrievalResponse>();
-
-                return responseData?.ContextoRecuperado ?? new List<RetrievalContextItem>();
-            }
-            catch (HttpRequestException e)
-            {
-                Console.WriteLine($"Erro HTTP ao chamar API de Recuperação: {e.Message}");
-                return new List<RetrievalContextItem>();
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine($"Erro inesperado ao chamar a API de Recuperação: {e.Message}");
-                return new List<RetrievalContextItem>();
-            }
+            return responseData?.ContextoRecuperado ?? new List<RetrievalContextItem>();
+           
         }
 
         public async Task<string> GenerateContentAsync(string prompt, string model = "gemini-2.0-flash")

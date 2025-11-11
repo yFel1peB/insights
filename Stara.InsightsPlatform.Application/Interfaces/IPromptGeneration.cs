@@ -7,6 +7,6 @@ namespace Stara.InsightsPlatform.Application.Interfaces
 {
     public interface IPromptGeneration
     {
-        Task<(bool Success, string? Data)> BuildPromptGeneration( string pergunta, string maquina, int top_k);
+        Task<(bool Success, string? Data)> BuildPromptGeneration( string pergunta, string maquina, string logs , int top_k);
     }
 }
