@@ -75,6 +75,7 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
             .Replace("{pergunta}", pergunta)
             .Replace("{maquina}", maquina)
             .Replace("{contextoStr}", contextoStr)
+            .Replace("{logs}", logs)
             ;
 
             var promptFinal = template;

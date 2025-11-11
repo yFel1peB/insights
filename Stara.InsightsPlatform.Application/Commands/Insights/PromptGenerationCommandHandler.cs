@@ -18,6 +18,8 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
             var aiResult = await _promptGeneration.BuildPromptGeneration(
                  request.Pergunta, request.Maquina, request.Logs, request.Top_K);
 
+            Console.WriteLine(aiResult);
+
             if (!aiResult.Success)
                 return ResultViewModel.Error(aiResult.Data ?? "Erro ao gerar insights", 500);
 
