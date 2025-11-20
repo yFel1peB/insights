@@ -9,6 +9,7 @@ using Stara.InsightsPlatform.Controllers;
 using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
 using Stara.InsightsPlatform.Infrastructure;
 using Stara.InsightsPlatform.Infrastructure.GeminiAIClient;
+using Stara.InsightsPlatform.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +29,8 @@ builder.Configuration
 builder.Services
     .AddApplicationServices(builder.Configuration);
 builder.Services.Configure<LLMOptions>(builder.Configuration.GetSection("LLM"));
+builder.Services.AddScoped<IGetVariablesService, GetVariablesService>();
+
 builder.Services.Configure<PythonService>(builder.Configuration.GetSection("Python_Service"));
 builder.Services.AddHttpClient<IPromptGeneration, PromptGenerationService>();
 builder.Services.AddControllers();

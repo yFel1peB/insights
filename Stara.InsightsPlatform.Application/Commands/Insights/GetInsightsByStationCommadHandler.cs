@@ -14,7 +14,7 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
             _insightsCuttingService = insightsCuttingService;
         }
 
-        
+
 
         public async Task<ResultViewModel> Handle( GetInsightsByStationCommand request, CancellationToken cancellationToken)
         {

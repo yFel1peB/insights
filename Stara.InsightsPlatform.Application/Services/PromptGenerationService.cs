@@ -40,17 +40,12 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
             if (string.IsNullOrWhiteSpace(_retrievalApiUrl))
                 return (false, "URL da API de Recuperação (Python_Service:Host) não configurada.");
 
-            try
-            {
-                var (respostaFinal, contexto) = await GenerateAnswerFromRagAsync(pergunta, maquina, logs, top_k);
+            
+            
+            var (respostaFinal, contexto) = await GenerateAnswerFromRagAsync(pergunta, maquina, logs, top_k);
                 return (true, respostaFinal);
-            }
-            catch (Exception ex)
-            {
-                // Não vaze stack trace em produção, mas devolve mensagem curta para debug local
-                Console.WriteLine($"Erro em BuildPromptGeneration: {ex}");
-                return (false, ex.Message);
-            }
+            
+           
         }
 
 

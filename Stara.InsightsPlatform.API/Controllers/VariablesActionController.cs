@@ -18,7 +18,7 @@ namespace Stara.InsightsPlatform.API.Controllers
         {
             _mediator = mediator;
         }
-
+        
 
         [HttpPost("[action]")]
         [SwaggerOperation(
@@ -33,16 +33,13 @@ namespace Stara.InsightsPlatform.API.Controllers
         {
 
             if (dados == null || dados.Count == 0)
-            return ResultViewModel.Error("JSON vazio ou inválido.", 400);
-
+                return ResultViewModel.Error("JSON vazio ou inválido.", 400);
 
             var command = new GetVariablesCommand
             {
                 Errors = dados
             };
  
-
-
             var result = await _mediator.Send(command);
 
             return result ?? ResultViewModel.Error("variables não encontradas", 404);
