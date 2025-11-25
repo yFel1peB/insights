@@ -29,16 +29,10 @@ namespace Stara.InsightsPlatform.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
 
-        public async Task<ResultViewModel> GetVariables([FromBody] Dictionary<string, object> dados)
+        public async Task<ResultViewModel> GetVariables([FromBody] GetVariablesCommand command)
         {
 
-            if (dados == null || dados.Count == 0)
-                return ResultViewModel.Error("JSON vazio ou inválido.", 400);
 
-            var command = new GetVariablesCommand
-            {
-                Errors = dados
-            };
  
             var result = await _mediator.Send(command);
 

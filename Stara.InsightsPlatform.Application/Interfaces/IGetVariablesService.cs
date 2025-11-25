@@ -11,10 +11,9 @@ namespace Stara.InsightsPlatform.Application.Interfaces
         
         Task<ResultViewModel<string>> SaveAsyncVariables(
             string pergunta,
-            DateTime startDate,
-            DateTime endDate,
             string maquina,
-            Dictionary<string, object> errors);
+            Dictionary<string, object> errors
+            );
 
     }
 }

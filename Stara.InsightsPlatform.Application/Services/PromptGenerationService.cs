@@ -55,6 +55,7 @@ namespace Stara.InsightsPlatform.Infrastructure.GeminiAIClient
 
             var logPath = @"C:\temp\log_variables.json";
 
+            //se existe apenas acrescente, se não, cria
             logs = File.Exists(logPath) 
             ? File.ReadAllText(logPath) 
             : "Arquivo de log não encontrado.";
