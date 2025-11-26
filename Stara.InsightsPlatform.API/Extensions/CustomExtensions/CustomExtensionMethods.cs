@@ -97,7 +97,7 @@ namespace Stara.InsightsPlatform.API.Extensions.CustomExtensions
         public static IServiceCollection AddMediator(this IServiceCollection services)
         {
             services.AddMediatR(
-                config => config.RegisterServicesFromAssemblyContaining<GetInsightsByStationCommand>()
+                config => config.RegisterServicesFromAssemblyContaining<PromptGenerationCommand>()
             );
             
             return services;

@@ -16,14 +16,23 @@ namespace Stara.InsightsPlatform.Application.Services
     public  class GetVariablesService : IGetVariablesService
     {
 
-    public async Task<ResultViewModel<string>> SaveAsyncVariables(string pergunta, string maquina, Dictionary<string, object> errors)
+    public async Task<ResultViewModel<string>> SaveAsyncVariables(string pergunta, string maquina, Dictionary<string, object> errors, string endDate, string startDate)
     {
         var filePath = @"C:\temp\log_variables.json";
         Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
 
+        var payload = new
+        {
+            StartDate = startDate,
+            EndDate = endDate,
+            Errors = errors
+           
+            
+        };
+
         // { changed code } — salvar apenas os errors no arquivo
         var json = JsonSerializer.Serialize(
-            errors,
+            payload,
             new JsonSerializerOptions
             {
                 WriteIndented = true,
@@ -33,7 +42,7 @@ namespace Stara.InsightsPlatform.Application.Services
 
         var linha = $"---{Environment.NewLine}{json}{Environment.NewLine}";
 
-        await File.AppendAllTextAsync(filePath, linha);
+        await File.WriteAllTextAsync(filePath, linha);
 
         Console.WriteLine($"Errors salvos em {filePath}");
 

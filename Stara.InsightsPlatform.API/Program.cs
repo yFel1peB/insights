@@ -5,7 +5,6 @@ using Stara.InsightsPlatform.API.Extensions.CustomExtensions;
 using Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions;
 using Stara.InsightsPlatform.Application.Interfaces;
 using Stara.InsightsPlatform.Application.Models;
-using Stara.InsightsPlatform.Controllers;
 using Stara.InsightsPlatform.Infrastructure.IntegrationAIClient.Models;
 using Stara.InsightsPlatform.Infrastructure;
 using Stara.InsightsPlatform.Infrastructure.GeminiAIClient;
@@ -54,7 +53,7 @@ builder.Services.AddCors(options =>
 // Autofac modules
 builder.Host.ConfigureContainer<ContainerBuilder>(container =>
 {
-    container.AddAutoFacModules(builder.Configuration, typeof(InsightsActionController).Assembly);
+    container.AddAutoFacModules(builder.Configuration, typeof(PromptGenerationService).Assembly);
 });
 
 // Logging

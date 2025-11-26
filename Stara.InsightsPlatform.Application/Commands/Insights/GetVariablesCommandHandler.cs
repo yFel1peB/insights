@@ -17,11 +17,13 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
 
         public async Task<ResultViewModel> Handle(GetVariablesCommand request, CancellationToken cancellationToken)
         {
-            // { changed code } — salvar apenas errors
+         
             var saveResult = await _service.SaveAsyncVariables(
                 request.Pergunta,
                 request.Maquina,
-                request.Errors
+                request.Errors,
+                request.EndDate,
+                request.StartDate
             );
 
             if (!saveResult.IsSucess)

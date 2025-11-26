@@ -22,7 +22,7 @@ namespace Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions
                     .AddIntegrationGeminiClient(configuration) // Cliente Gemini AI Descomentar quando for usar Gemini AI
                     .AddControllers();
 
-            services.AddScoped<IInsightsCuttingService, InsightsCuttingService>();
+            
             services.AddScoped<IIntegrationAIService, IntegrationAIService>();
             services.AddScoped<IInsightsCacheRedis>(provider =>
                 new MockCache());
