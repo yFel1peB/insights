@@ -16,6 +16,7 @@ namespace Stara.InsightsPlatform.Presentation.Controllers
         }
 
         [HttpPost("[action]")]
+        
         public async Task<IActionResult> Generate([FromBody] PromptGenerationCommand command)
         {
             var result = await _mediator.Send(command);

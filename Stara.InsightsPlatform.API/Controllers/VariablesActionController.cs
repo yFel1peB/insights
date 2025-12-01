@@ -6,6 +6,7 @@ using Swashbuckle.AspNetCore.Annotations;
 using Newtonsoft.Json;
 using Microsoft.AspNetCore.Cors;
 
+//Retorna as variaveis do front end.
 namespace Stara.InsightsPlatform.API.Controllers
 {
     [EnableCors("CorsPolicy")]
@@ -22,7 +23,6 @@ namespace Stara.InsightsPlatform.API.Controllers
 
         [HttpPost("[action]")]
         [SwaggerOperation(
-        Summary = " ",
         Description = "Retorna as variaveis do front end.")]
 
         [ProducesResponseType(typeof(ResultViewModel), StatusCodes.Status200OK)]
@@ -31,7 +31,6 @@ namespace Stara.InsightsPlatform.API.Controllers
 
         public async Task<ResultViewModel> GetVariables([FromBody] GetVariablesCommand command)
         {
-
 
  
             var result = await _mediator.Send(command);

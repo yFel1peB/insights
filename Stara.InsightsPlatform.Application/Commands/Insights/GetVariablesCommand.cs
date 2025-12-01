@@ -19,10 +19,10 @@ namespace Stara.InsightsPlatform.Application.Commands.Insights
     public string Pergunta { get; set; } = string.Empty;
 
     [JsonPropertyName("startDate")]
-    public string StartDate { get; set; }
+    public string StartDate { get; set; } = string.Empty;
 
     [JsonPropertyName("endDate")]
-    public string EndDate { get; set; }
+    public string EndDate { get; set; } = string.Empty;
 
   
 }

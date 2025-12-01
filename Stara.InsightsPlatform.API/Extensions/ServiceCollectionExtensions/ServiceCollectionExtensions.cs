@@ -23,7 +23,6 @@ namespace Stara.InsightsPlatform.API.Extensions.ServiceCollectionExtensions
                     .AddControllers();
 
             
-            services.AddScoped<IIntegrationAIService, IntegrationAIService>();
             services.AddScoped<IInsightsCacheRedis>(provider =>
                 new MockCache());
 

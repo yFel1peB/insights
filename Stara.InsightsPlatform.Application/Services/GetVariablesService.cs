@@ -21,16 +21,23 @@ namespace Stara.InsightsPlatform.Application.Services
         var filePath = @"C:\temp\log_variables.json";
         Directory.CreateDirectory(Path.GetDirectoryName(filePath)!);
 
+        if (pergunta.Length >= 50)
+        {
+             return ResultViewModel<string>.Error( "Pergunta deve ter menos de 50 caracteres.", 400);
+        }
+
+        var time = DateTime.Now.ToString("HH:mm:ss");
+
+        //ler parametros no arquivo logs
         var payload = new
         {
             StartDate = startDate,
             EndDate = endDate,
-            Errors = errors
-           
+            Errors = errors,
+            Time = time
             
         };
 
-        // { changed code } — salvar apenas os errors no arquivo
         var json = JsonSerializer.Serialize(
             payload,
             new JsonSerializerOptions
